@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Landing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-loader" id="pageLoader" aria-live="polite" aria-busy="true">
+    <div class="page-loader__ring" aria-hidden="true"></div>
+    <span class="page-loader__text">Загрузка</span>
+  </div>
+
+  <div
+    class="scroll-progress"
+    id="scrollProgress"
+    role="progressbar"
+    aria-label="Прогресс по ролику"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="0"
+  >
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <section class="scroll-scrub" id="scrollScrub" aria-label="Секция с видео">
+    <div class="video-container">
+      <video id="scrollVideo" preload="auto" muted playsinline>
+        <source
+          src="https://cuby-videos-cdn.b-cdn.net/landing%20page%20animation%20final%20.mp4"
+          type="video/mp4"
+        />
+      </video>
+    </div>
+  </section>
+  
+  <script src="scroll-video.js"></script>
+</body>
+</html>
