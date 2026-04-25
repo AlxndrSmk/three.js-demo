@@ -8,13 +8,48 @@
     <script type="importmap">
       {
         "imports": {
-          "three": "./node_modules/three/build/three.module.js"
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/"
         }
       }
     </script>
   </head>
   <body>
     <canvas id="c"></canvas>
+    <div id="body-colors" role="group" aria-label="Color of the body">
+      <button
+        type="button"
+        class="swatch"
+        data-hex="000000"
+        style="--sw: #000"
+        title="White"
+        aria-pressed="true"
+      ></button>
+      <button
+        type="button"
+        class="swatch"
+        data-hex="c1121f"
+        style="--sw: #c1121f"
+        title="Red"
+        aria-pressed="false"
+      ></button>
+      <button
+        type="button"
+        class="swatch"
+        data-hex="1d4ed8"
+        style="--sw: #1d4ed8"
+        title="Blue"
+        aria-pressed="false"
+      ></button>
+      <button
+        type="button"
+        class="swatch"
+        data-hex="14532d"
+        style="--sw: #14532d"
+        title="Green"
+        aria-pressed="false"
+      ></button>
+    </div>
     <script type="module" src="./index.js"></script>
   </body>
 </html>
