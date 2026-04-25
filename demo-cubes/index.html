@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Three.js demo</title>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+      #c {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec laoreet
+      maximus metus, a interdum massa faucibus id. Pellentesque in mauris elit.
+      Vestibulum quis consectetur nisi. <canvas id="c"></canvas> Nulla
+      pellentesque, sapien in condimentum ullamcorper, mi nisl sollicitudin
+      felis, a ullamcorper sapien dui vel metus. Nam augue nisi, elementum id
+      diam vel, blandit imperdiet nunc. Vivamus facilisis imperdiet neque id
+      porttitor. Mauris sapien felis, mollis tempus orci vitae, sollicitudin
+      varius augue. Nullam non magna id sem faucibus sollicitudin. Proin nunc
+      mi, rutrum et elementum ut, auctor eget massa.
+    </p>
+    <script type="module" src="./index.js"></script>
+  </body>
+</html>
