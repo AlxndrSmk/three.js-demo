@@ -1,73 +1,73 @@
 import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RectAreaLightHelper } from "three/addons/helpers/RectAreaLightHelper.js";
 
 const canvas = document.getElementById("c");
 const renderer = new THREE.WebGLRenderer({ antialias: true, canvas });
+renderer.shadowMap.enabled = true;
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-const fov = 75;
+const fov = 45;
 const aspect = window.innerWidth / window.innerHeight;
 const near = 0.1;
-const far = 5;
+const far = 100;
 const camera = new THREE.PerspectiveCamera(fov, aspect, near, far);
-camera.position.z = 3;
+camera.position.set(0, 10, 20);
 
 const scene = new THREE.Scene();
+const controls = new OrbitControls(camera, canvas);
+
+const planeSize = 40;
+const loader = new THREE.TextureLoader();
+const texture = loader.load("./images/checker.png");
+texture.wrapS = THREE.RepeatWrapping;
+texture.wrapT = THREE.RepeatWrapping;
+texture.magFilter = THREE.NearestFilter;
+texture.colorSpace = THREE.SRGBColorSpace;
+const repeats = planeSize / 2;
+texture.repeat.set(repeats, repeats);
+
+const planeGeo = new THREE.PlaneGeometry(planeSize, planeSize);
+const planeMat = new THREE.MeshStandardMaterial({
+  map: texture,
+  side: THREE.DoubleSide,
+});
+const mesh = new THREE.Mesh(planeGeo, planeMat);
+mesh.rotation.x = Math.PI * -0.5;
+mesh.receiveShadow = true;
+scene.add(mesh);
 
 const color = 0xffffff;
-const intensity = 3;
+const intensity = 2;
 const light = new THREE.DirectionalLight(color, intensity);
-light.position.set(-1, 2, 4);
-
+light.castShadow = true;
+light.position.set(10, 18, 12);
 scene.add(light);
 
-const geometry = new THREE.BoxGeometry(1, 1, 1);
-
-function makeInstance(geometry, color, x) {
-  const material = new THREE.MeshPhongMaterial({ color });
-
-  const cube = new THREE.Mesh(geometry, material);
-  scene.add(cube);
-
-  cube.position.x = x;
-
-  return cube;
+{
+  const radius = 2;
+  const widthSegments = 32;
+  const heightSegments = 16;
+  const sphereGeo = new THREE.SphereGeometry(
+    radius,
+    widthSegments,
+    heightSegments,
+  );
+  const sphereMat = new THREE.MeshPhongMaterial({ color: "red" });
+  const mesh = new THREE.Mesh(sphereGeo, sphereMat);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  mesh.position.set(0, 4, 0);
+  scene.add(mesh);
 }
 
-const cubes = [
-  makeInstance(geometry, 0x44aa88, 0),
-  makeInstance(geometry, 0x8844aa, -2),
-  makeInstance(geometry, 0xaa8844, 2),
-];
-
-function resizeRendererToDisplaySize(renderer) {
-  const canvas = renderer.domElement;
-  const pixelRatio = window.devicePixelRatio;
-  const width = Math.floor(canvas.clientWidth * pixelRatio);
-  const height = Math.floor(canvas.clientHeight * pixelRatio);
-
-  const needResize = canvas.width !== width || canvas.height !== height;
-  if (needResize) {
-    renderer.setSize(width, height, false);
-  }
-  return needResize;
-}
-
-function render(t) {
-  const time = t * 0.001;
-
-  if (resizeRendererToDisplaySize(renderer)) {
-    const canvas = renderer.domElement;
-    camera.aspect = canvas.clientWidth / canvas.clientHeight;
-    camera.updateProjectionMatrix();
-  }
-
-  cubes.forEach((cube, i) => {
-    const speed = 1 + i * 0.1;
-    const rot = time * speed;
-    cube.rotation.x = rot;
-    cube.rotation.y = rot;
-  });
-
-  renderer.render(scene, camera);
+function render() {
   requestAnimationFrame(render);
+  controls.update();
+  renderer.render(scene, camera);
 }
-requestAnimationFrame(render);
+render();

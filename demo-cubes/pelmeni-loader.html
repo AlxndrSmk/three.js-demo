@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Пельменная кастрюля 🥟</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: linear-gradient(160deg, #1a2832 0%, #243b47 45%, #1e2f38 100%);
+        display: grid;
+        place-items: center;
+        font-family: system-ui, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+      }
+
+      .pelmeni-loader {
+        display: grid;
+        place-items: center;
+        gap: 1rem;
+        padding: 2rem;
+      }
+
+      .pelmeni-loader__caption {
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 0.875rem;
+        letter-spacing: 0.02em;
+        text-align: center;
+      }
+
+      /* Кастрюля: вид строго сверху (план) */
+      .pot {
+        position: relative;
+        width: min(268px, 86vw);
+        aspect-ratio: 1;
+      }
+
+      .pot__graphic {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        color: transparent;
+      }
+
+      .pot__graphic svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .pot__bubble {
+        fill: rgba(255, 255, 255, 0.12);
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      @keyframes bubble-rise {
+        0%,
+        82% {
+          opacity: 0;
+          transform: translate(0, 10px);
+        }
+        12%,
+        62% {
+          opacity: 0.5;
+        }
+        100% {
+          opacity: 0;
+          transform: translate(0, -18px);
+        }
+      }
+
+      .pot__bubble--a {
+        animation: bubble-rise 3.8s ease-in-out infinite;
+      }
+
+      .pot__bubble--b {
+        animation: bubble-rise 3.2s ease-in-out infinite;
+        animation-delay: -1.1s;
+      }
+
+      .pot__bubble--c {
+        animation: bubble-rise 3.5s ease-in-out infinite;
+        animation-delay: -2.3s;
+      }
+
+      /* Поверхность бульона совпадает с кругом r=81 при viewBox 240 (диаметр ≈ 67.5% ширины) */
+      .pot__surface {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: clamp(150px, 67.5%, 182px);
+        transform: translate(-50%, -50%);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+      }
+
+      .pot__steam {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: min(268px, 86vw);
+        height: min(268px, 86vw);
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+      }
+
+      .pot__steam svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        opacity: 0.42;
+      }
+
+      @keyframes steam-shift {
+        0% {
+          opacity: 0;
+          stroke-dashoffset: 16;
+          transform: scale(0.78);
+        }
+        35% {
+          opacity: 0.45;
+        }
+        100% {
+          opacity: 0;
+          stroke-dashoffset: 36;
+          transform: scale(1.12);
+        }
+      }
+
+      .pot__steam path {
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.28);
+        stroke-width: 1.4;
+        stroke-linecap: round;
+        opacity: 0;
+        stroke-dasharray: 6 10;
+        transform-origin: 120px 120px;
+        animation: steam-shift 5.5s ease-in-out infinite;
+      }
+
+      .pot__steam path:nth-child(2) {
+        animation-delay: -2.2s;
+      }
+
+      .pot__steam path:nth-child(3) {
+        animation-delay: -4.1s;
+      }
+
+      .ring {
+        position: relative;
+        margin: 0 auto;
+        width: 150px;
+        height: 150px;
+        z-index: 1;
+      }
+
+      .slot {
+        --n: 0;
+        --a: calc(360deg * var(--n) / 7);
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 0;
+        height: 0;
+      }
+
+      .slot-orbit {
+        width: 0;
+        height: 0;
+        transform-origin: 0 0;
+        transform: rotate(var(--a)) translateY(-58px);
+      }
+
+      .slot-upright {
+        transform: translate(-50%, -50%) rotate(calc(-1 * var(--a)));
+      }
+
+      .pelmen-spin {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        transform-origin: center center;
+        animation: dumpling-roll 2.6s linear infinite;
+        animation-delay: calc(var(--n) * -0.17s);
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+      }
+
+      .pelmen-emoji {
+        font-size: 2.5rem;
+        line-height: 1;
+      }
+
+      @keyframes dumpling-roll {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes dumpling-float {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.08);
+        }
+      }
+
+      .pelmen-emoji {
+        display: block;
+        animation: dumpling-float 1.35s ease-in-out infinite;
+        animation-delay: calc(var(--n) * -0.21s + 40ms);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pelmeni-loader" role="status" aria-live="polite" aria-label="Загрузка">
+      <div class="pot" aria-hidden="true">
+        <div class="pot__graphic">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true">
+            <defs>
+              <radialGradient id="pot-top-shadow" cx="50%" cy="52%" r="55%">
+                <stop offset="0%" stop-color="rgba(0,0,0,0.18)" />
+                <stop offset="70%" stop-color="rgba(0,0,0,0.06)" />
+                <stop offset="100%" stop-color="rgba(0,0,0,0)" />
+              </radialGradient>
+              <radialGradient id="metal-lid" cx="38%" cy="32%" r="75%">
+                <stop offset="0%" stop-color="#d5dee8" />
+                <stop offset="45%" stop-color="#8e9aaa" />
+                <stop offset="100%" stop-color="#4a5460" />
+              </radialGradient>
+              <radialGradient id="broth-top" cx="44%" cy="40%" r="72%">
+                <stop offset="0%" stop-color="#7ec8db" />
+                <stop offset="50%" stop-color="#3f8599" />
+                <stop offset="100%" stop-color="#1b4f5e" />
+              </radialGradient>
+              <linearGradient id="handle-metal" x1="0%" y1="30%" x2="100%" y2="75%">
+                <stop offset="0%" stop-color="#5c6674" />
+                <stop offset="40%" stop-color="#aeb8c5" />
+                <stop offset="100%" stop-color="#4e5865" />
+              </linearGradient>
+            </defs>
+
+            <!-- Мягкая тень под кастрюлей -->
+            <ellipse cx="120" cy="124" rx="108" ry="108" fill="url(#pot-top-shadow)" />
+
+            <!-- Ручки (план) — торчат в стороны -->
+            <g stroke="#394149" stroke-width="1.2">
+              <rect x="8" y="106" rx="12" ry="12" width="40" height="28" fill="url(#handle-metal)" />
+              <rect x="192" y="106" rx="12" ry="12" width="40" height="28" fill="url(#handle-metal)" />
+              <ellipse cx="28" cy="120" rx="9" ry="5" fill="rgba(255,255,255,0.07)" stroke="none" />
+              <ellipse cx="212" cy="120" rx="9" ry="5" fill="rgba(255,255,255,0.07)" stroke="none" />
+            </g>
+
+            <!-- Металл «крышки» кастрюли: большой диск -->
+            <circle cx="120" cy="120" r="96" fill="url(#metal-lid)" />
+            <!-- Внутреннее углубление-тень у кромки -->
+            <circle cx="120" cy="120" r="93" fill="none" stroke="rgba(30,34,39,0.35)" stroke-width="4" />
+            <!-- Бульон в отверстии (меньший радиус оставляет обод-кольцо) -->
+            <circle cx="120" cy="120" r="81" fill="url(#broth-top)" />
+
+            <!-- Слабые блики по плану -->
+            <ellipse cx="108" cy="104" rx="34" ry="20" fill="rgba(255,255,255,0.058)" transform="rotate(-26 108 104)" />
+
+            <!-- Внешняя окантовка + лёгкий бортик металла */}
+            <circle cx="120" cy="120" r="96" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="1.1" />
+            <circle cx="120" cy="120" r="81" fill="none" stroke="rgba(34,39,46,0.55)" stroke-width="2.2" />
+
+            <!-- Пузырьки на воде -->
+            <circle class="pot__bubble pot__bubble--a" cx="98" cy="128" r="2.8" />
+            <circle class="pot__bubble pot__bubble--b" cx="136" cy="132" r="2.1" />
+            <circle class="pot__bubble pot__bubble--c" cx="126" cy="106" r="2.5" />
+
+            <!-- Тень у внутреннего края воды -->
+            <circle cx="120" cy="120" r="79.8" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="1.2" />
+          </svg>
+        </div>
+
+        <div class="pot__steam">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true">
+            <path d="M120 38 Q174 54 206 94" />
+            <path d="M120 38 Q66 54 34 94" />
+            <path d="M34 120 Q54 174 94 206" />
+          </svg>
+        </div>
+
+        <div class="pot__surface">
+          <div class="ring" id="ring"></div>
+        </div>
+      </div>
+
+      <p class="pelmeni-loader__caption">План сверху — в котле кружатся каждый вокруг себя</p>
+      <template id="slot-tpl">
+        <div class="slot">
+          <div class="slot-orbit">
+            <div class="slot-upright">
+              <div class="pelmen-spin">
+                <span class="pelmen-emoji" aria-hidden="true">🥟</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+      <script>
+        const COUNT = 7;
+        const ring = document.getElementById("ring");
+        const tpl = document.getElementById("slot-tpl");
+
+        for (let n = 0; n < COUNT; n++) {
+          const node = tpl.content.firstElementChild.cloneNode(true);
+          node.style.setProperty("--n", String(n));
+          ring.appendChild(node);
+        }
+      </script>
+    </div>
+  </body>
+</html>
